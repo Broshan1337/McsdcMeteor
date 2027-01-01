@@ -8,6 +8,8 @@
   <img alt="GitHub all releases" src="https://img.shields.io/github/downloads/Broshan1337/McsdcMeteor/total?color=black">
 </div>
 
+> **Credit:** Originally created by [Nxyi](https://github.com/Nxyi/McsdcMeteor). This repository is a continuation updated for Minecraft 26.2 and 26.3.
+
 ## Disclaimer:
 - to use this mod you will require an API key. however if you dont have that, nothing is stopping you from repurposing this mod for your own API
 - Please do not ask me for API keys / Tokens. i do not handle that. i made this for the community because i was bored. i can not give out keys.

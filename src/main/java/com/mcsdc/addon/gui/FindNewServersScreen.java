@@ -201,7 +201,7 @@ public class FindNewServersScreen extends WindowScreen {
     private final Setting<String> versionStringSetting = sg.add(new StringSetting.Builder()
         .name("version")
         .description("")
-        .defaultValue("Paper 1.21.4")
+        .defaultValue("Paper 26.4.1")
         .visible(advancedVersionSetting::get)
         .build()
     );
@@ -410,8 +410,11 @@ public class FindNewServersScreen extends WindowScreen {
 
     public enum VersionEnum {
         ANY("any", -1),
-        _26_2("1.21.11", 776),
-        _26_1("1.21.11", 775),
+        _26_4_1("26.4.1", 779),
+        _26_4("26.4", 778),
+        _26_3("26.3", 777),
+        _26_2("26.2", 776),
+        _26_1("26.1", 775),
         _1_21_11("1.21.11", 774),
         _1_21_10("1.21.10", 773),
         _1_21_9("1.21.9", 773),

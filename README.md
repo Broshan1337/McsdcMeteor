@@ -2,10 +2,10 @@
 
 <div align="center">
 
-  <img alt="GitHub commit activity" src="https://img.shields.io/github/commit-activity/w/Nxyi/McsdcMeteor?color=black"> 
-  <img alt="GitHub contributors" src="https://img.shields.io/github/contributors/Nxyi/McsdcMeteor?color=black&label=Developers">
-  <img alt="GitHub contributors" src="https://img.shields.io/github/v/release/Nxyi/McsdcMeteor?display_name=tag&include_prereleases&color=black">
-  <img alt="GitHub all releases" src="https://img.shields.io/github/downloads/Nxyi/McsdcMeteor/total?color=black">
+  <img alt="GitHub commit activity" src="https://img.shields.io/github/commit-activity/w/Broshan1337/McsdcMeteor?color=black"> 
+  <img alt="GitHub contributors" src="https://img.shields.io/github/contributors/Broshan1337/McsdcMeteor?color=black&label=Developers">
+  <img alt="GitHub contributors" src="https://img.shields.io/github/v/release/Broshan1337/McsdcMeteor?display_name=tag&include_prereleases&color=black">
+  <img alt="GitHub all releases" src="https://img.shields.io/github/downloads/Broshan1337/McsdcMeteor/total?color=black">
 </div>
 
 ## Disclaimer:
@@ -19,7 +19,7 @@
 - Run the Fabric Loader and setup your instance
 - Click Win + R and put %appdata% in the text box
 - Navigate to the ".minecraft" folder, then to "mods"
-- Add the .jar to the mods folder and run Minecraft 1.21 Fabric
+- Add the .jar to the mods folder and run Minecraft 26.2 or 26.3 Fabric (Java 25 required; use the jar matching your Minecraft version)
 
 ## Examples:
 

@@ -101,7 +101,7 @@ public class ServerInfoScreen extends WindowScreen {
                 }
 
                 table.add(theme.button("Edit Flags")).expandX().widget().action = () -> {
-                    mc.setScreen(new EditFlagsScreen(this.ip));
+                    mc.gui.setScreen(new EditFlagsScreen(this.ip));
                 };
                 table.row();
 

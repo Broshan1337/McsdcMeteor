@@ -36,7 +36,7 @@ public class DisconnectedScreenMixin {
         String ip = system.getLastServer();
         if (TicketIDGenerator.isValidIPv4WithPort(ip)) {
             layout.addChild(new Button.Builder(Component.literal("Edit Flags"),
-                button -> mc.setScreen(new EditFlagsScreen(ip))).build());
+                button -> mc.gui.setScreen(new EditFlagsScreen(ip))).build());
         }
 
         if (system.hasServerQueue()) {
@@ -47,8 +47,8 @@ public class DisconnectedScreenMixin {
                     ConnectScreen.startConnecting(new JoinMultiplayerScreen(new TitleScreen()), mc,
                         ServerAddress.parseString(nextIp), new ServerData("", nextIp, ServerData.Type.OTHER), false, null);
                 } else {
-                    mc.gui.setOverlayMessage(Component.literal("No more servers left."), false);
-                    mc.setScreen(new TitleScreen());
+                    mc.gui.hud.setOverlayMessage(Component.literal("No more servers left."), false);
+                    mc.gui.setScreen(new TitleScreen());
                 }
             }).build());
         }

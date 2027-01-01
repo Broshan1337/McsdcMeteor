@@ -4,7 +4,7 @@ plugins {
 
 base {
     archivesName = properties["archives_base_name"] as String
-    version = libs.versions.mod.version.get()
+    version = "${libs.versions.mod.version.get()}-${libs.versions.minecraft.get()}"
     group = properties["maven_group"] as String
 }
 
@@ -20,7 +20,7 @@ repositories {
 }
 
 dependencies {
-    // Fabric
+    // Fabric (Minecraft 26.x is unobfuscated: no mappings line, plain implementation)
     minecraft(libs.minecraft)
     implementation(libs.fabric.loader)
 
@@ -35,12 +35,24 @@ java {
 }
 
 fun toMinecraftCompat(version: String): String {
-    val match = Regex("""^(\d{2})\.([1-9]\d*)(?:\.([1-9]\d*))?$""")
-        .matchEntire(version)
-        ?: error("Invalid Minecraft version format: $version. Expected YY.D or YY.D.H")
+    val stable = Regex("""^(\d{2})\.([1-9]\d*)(?:\.(\d+))?$""")
 
-    val (year, drop, _) = match.destructured
-    return "~$year.$drop"
+    stable.matchEntire(version)?.let {
+        val (year, drop, _) = it.destructured
+        return "~$year.$drop"
+    }
+
+    val pre = Regex("""^(\d{2})\.([1-9]\d*)-pre[-.](\d+)$""")
+    pre.matchEntire(version)?.let {
+        return version.replace("-pre-", "-pre.")
+    }
+
+    val rc = Regex("""^(\d{2})\.([1-9]\d*)-rc[-.](\d+)$""")
+    rc.matchEntire(version)?.let {
+        return version.replace("-rc-", "-rc.")
+    }
+
+    return version
 }
 
 tasks {
@@ -52,6 +64,7 @@ tasks {
         )
 
         inputs.properties(propertyMap)
+        filteringCharset = "UTF-8"
         filesMatching("fabric.mod.json") {
             expand(propertyMap)
         }
@@ -66,6 +79,8 @@ tasks {
     }
 
     withType<JavaCompile>().configureEach {
+        options.encoding = "UTF-8"
+        options.release = 25
         options.compilerArgs.addAll(
             listOf(
                 "-Xlint:deprecation",

@@ -72,7 +72,7 @@ public class RecentServersScreen extends WindowScreen {
             };
             WButton serverInfoButton = theme.button("Server Info");
             serverInfoButton.action = () -> {
-                mc.setScreen(new ServerInfoScreen(serverIP));
+                mc.gui.setScreen(new ServerInfoScreen(serverIP));
             };
 
             WButton removeServerButton = theme.button("Remove Server");

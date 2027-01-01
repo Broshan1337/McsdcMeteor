@@ -31,7 +31,7 @@ public abstract class MultiplayerScreenMixin extends Screen {
                 Component.literal("MCSDC"),
                 onPress -> {
                     if (this.minecraft == null) return;
-                    this.minecraft.setScreen(new McsdcScreen((JoinMultiplayerScreen) (Object) this));
+                    this.minecraft.gui.setScreen(new McsdcScreen((JoinMultiplayerScreen) (Object) this));
                 }
             )
                 .pos(150, 3)
@@ -46,7 +46,7 @@ public abstract class MultiplayerScreenMixin extends Screen {
                     if (this.minecraft == null) return;
                     ServerSelectionList.Entry entry = this.serverSelectionList.getSelected();
                     if (entry instanceof ServerSelectionList.OnlineServerEntry onlineEntry) {
-                        this.minecraft.setScreen(new ServerInfoScreen(onlineEntry.getServerData().ip));
+                        this.minecraft.gui.setScreen(new ServerInfoScreen(onlineEntry.getServerData().ip));
                     }
                 }
             )

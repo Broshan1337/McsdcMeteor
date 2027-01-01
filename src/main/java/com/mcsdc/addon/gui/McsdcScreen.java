@@ -28,7 +28,7 @@ public class McsdcScreen extends WindowScreen {
         String authToken = McsdcSystem.get().getToken();
 
         if (authToken.isEmpty()) {
-            this.minecraft.setScreen(new LoginScreen(this));
+            this.minecraft.gui.setScreen(new LoginScreen(this));
             return;
         }
 
@@ -61,15 +61,15 @@ public class McsdcScreen extends WindowScreen {
 
 
         newServersButton.action = () -> {
-            this.minecraft.setScreen(FindNewServersScreen.instance(this.multiplayerScreen, this));
+            this.minecraft.gui.setScreen(FindNewServersScreen.instance(this.multiplayerScreen, this));
         };
 
         findPlayersButton.action = () -> {
-            this.minecraft.setScreen(FindPlayerScreen.instance(this.multiplayerScreen, this));
+            this.minecraft.gui.setScreen(FindPlayerScreen.instance(this.multiplayerScreen, this));
         };
 
         recentServersButton.action = () -> {
-            this.minecraft.setScreen(new RecentServersScreen(this.multiplayerScreen));
+            this.minecraft.gui.setScreen(new RecentServersScreen(this.multiplayerScreen));
         };
 
         removeServersButton.action = () -> {
@@ -85,7 +85,7 @@ public class McsdcScreen extends WindowScreen {
         };
 
         tickedIdScreenButton.action = () -> {
-            this.minecraft.setScreen(TicketIDScreen.instance(this.multiplayerScreen, this));
+            this.minecraft.gui.setScreen(TicketIDScreen.instance(this.multiplayerScreen, this));
         };
     }
 
@@ -93,6 +93,6 @@ public class McsdcScreen extends WindowScreen {
     public void onClose() {
         super.onClose();
         MultiplayerScreenUtils.reload(this.multiplayerScreen);
-        this.minecraft.setScreen(this.multiplayerScreen);
+        this.minecraft.gui.setScreen(this.multiplayerScreen);
     }
 }

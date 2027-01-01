@@ -66,7 +66,7 @@ public class TicketIDScreen extends WindowScreen {
                     add(theme.label("Invalid TicketID")).expandX();
                     return;
                 }
-                mc.setScreen(new ServerInfoScreen(IP));
+                mc.gui.setScreen(new ServerInfoScreen(IP));
             } catch (Exception e) {
                 add(theme.label("Error")).expandX();
             }
@@ -75,6 +75,6 @@ public class TicketIDScreen extends WindowScreen {
 
     @Override
     public void onClose() {
-        this.minecraft.setScreen(parent);
+        this.minecraft.gui.setScreen(parent);
     }
 }

@@ -82,7 +82,7 @@ public class LoginScreen extends WindowScreen {
                     McsdcSystem.get().setUsername(response.getKey());
                     McsdcSystem.get().setLevel(response.getValue());
 
-                    mc.setScreen(this.parent);
+                    mc.gui.setScreen(this.parent);
                     this.parent.reload();
                 });
             });

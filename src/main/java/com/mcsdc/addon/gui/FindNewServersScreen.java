@@ -386,7 +386,7 @@ public class FindNewServersScreen extends WindowScreen {
 
                 WButton serverInfoButton = theme.button("Server Info");
                 serverInfoButton.action = () -> {
-                    mc.setScreen(new ServerInfoScreen(serverIP));
+                    mc.gui.setScreen(new ServerInfoScreen(serverIP));
                 };
 
                 table.add(addServerButton);
@@ -480,6 +480,6 @@ public class FindNewServersScreen extends WindowScreen {
 
     @Override
     public void onClose() {
-        this.minecraft.setScreen(parent);
+        this.minecraft.gui.setScreen(parent);
     }
 }

@@ -30,7 +30,7 @@ public class Main extends MeteorAddon {
 
     @Override
     public GithubRepo getRepo() {
-        return new GithubRepo("Nxyi", "McsdcMeteor");
+        return new GithubRepo("Broshan1337", "McsdcMeteor");
     }
 
     public static String getTicketID(){

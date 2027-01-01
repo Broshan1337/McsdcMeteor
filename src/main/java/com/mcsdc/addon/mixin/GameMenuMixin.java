@@ -55,19 +55,19 @@ public abstract class GameMenuMixin extends Screen {
                     ConnectScreen.startConnecting(new JoinMultiplayerScreen(new TitleScreen()), mc,
                         ServerAddress.parseString(nextIp), new ServerData("", nextIp, ServerData.Type.OTHER), false, null);
                 } else {
-                    mc.gui.setOverlayMessage(Component.literal("No more servers left."), false);
-                    mc.setScreen(new TitleScreen());
+                    mc.gui.hud.setOverlayMessage(Component.literal("No more servers left."), false);
+                    mc.gui.setScreen(new TitleScreen());
                 }
             }).width(204).build(), 2);
         }
 
         if (TicketIDGenerator.isValidIPv4WithPort(info.ip)){
             helper.addChild(Button.builder(Component.literal("Info"), (button) -> {
-                mc.setScreen(new ServerInfoScreen(info.ip));
+                mc.gui.setScreen(new ServerInfoScreen(info.ip));
             }).width(204).build(), 2);
 
             helper.addChild(Button.builder(Component.literal("Edit Flags"), (button) -> {
-                mc.setScreen(new EditFlagsScreen(info.ip));
+                mc.gui.setScreen(new EditFlagsScreen(info.ip));
             }).width(204).build(), 2);
         }
     }
